@@ -1,0 +1,3 @@
+# Accessibility
+
+Native checkboxes and select fields operate by keyboard and touch. Fieldsets/legends group edges and trial color choices, labels identify pairs and vertices. Graph nodes visibly include vertex and numbered color, and the semantic table gives exact/trial colors independent of perception. Trial conflicts are dashed red and listed by endpoint text. Applied and draft receipts identify counts and clear state; each SVG has a role and label. Keyboard-focusable local table scroll prevents document overflow on small screens. No animation, flashing, remote fonts or audio. Browser tests cover representative widths and motion preferences, not formal accessibility certification.
