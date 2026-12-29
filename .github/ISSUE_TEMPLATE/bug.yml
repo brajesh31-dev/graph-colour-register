@@ -1,0 +1,16 @@
+name: Graph coloring or layout discrepancy
+description: Report reproducible fictional graph behavior
+title: "[Bug]: "
+body:
+  - type: textarea
+    id: graph
+    attributes:
+      label: Fictional edge pairs, trial colors and draft or applied state
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Expected and actual chromatic number or conflicts, browser and viewport
+    validations:
+      required: true
