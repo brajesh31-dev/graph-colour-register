@@ -9,9 +9,10 @@ export function edges(mask){
  if(!Number.isInteger(mask)||mask<0||mask>1023)throw new RangeError("Invalid edge mask");
  return pairs.filter((_,i)=>Boolean(mask&(1<<i)));
 }
-export const valid=s=>Number.isInteger(s.mask)&&s.mask>=0&&s.mask<=1023&&
+export const valid=s=>s!==null&&typeof s==="object"&&Number.isInteger(s.mask)&&s.mask>=0&&s.mask<=1023&&
  Array.isArray(s.trial)&&s.trial.length===5&&
- s.trial.every(v=>Number.isInteger(v)&&v>=1&&v<=5);
+ [0,1,2,3,4].every(i=>Object.hasOwn(s.trial,i)&&Number.isInteger(s.trial[i])&&
+  s.trial[i]>=1&&s.trial[i]<=5);
 export const conflicts=(links,colors)=>links.filter(([a,b])=>colors[a]===colors[b]);
 export function solve(mask){
  const links=edges(mask);
