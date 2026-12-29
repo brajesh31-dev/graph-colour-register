@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {initial,pairs,points,edges,solve,inspect,commit,undo} from "../site/model.mjs";
+import {initial,pairs,points,edges,valid,solve,inspect,commit,undo} from "../site/model.mjs";
 const independentPairs=[[0,1],[0,2],[0,3],[0,4],[1,2],[1,3],[1,4],[2,3],[2,4],[3,4]];
 function oracle(mask){
  const links=independentPairs.filter((_,i)=>Math.floor(mask/2**i)%2===1);
@@ -33,6 +33,10 @@ test("Known graphs, geometry and invalid bounds",()=>{
  for(const p of points)assert.ok(p.every(v=>Number.isInteger(v)&&v>=20&&v<=220));
  assert.throws(()=>solve(1024),RangeError);
  assert.throws(()=>inspect({mask:0,trial:[1,1,1,1,6]}),RangeError);
+ const sparse=[1,2,,4,5];
+ for(const bad of [null,undefined,{mask:0,trial:Array(5)},{mask:0,trial:sparse}]){
+  assert.equal(valid(bad),false);assert.throws(()=>inspect(bad),RangeError);
+ }
 });
 test("Snapshot isolation, distinct Apply, Undo and capped history",()=>{
  let applied={mask:initial.mask,trial:[...initial.trial]},history=[],draft={mask:0,trial:[1,1,1,1,1]};
