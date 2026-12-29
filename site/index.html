@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graph Colour Register — exact five-vertex coloring</title>
+<meta name="description" content="Explore deterministic exact minimum coloring and trial conflicts on five fictional graph vertices.">
+<link rel="canonical" href="https://brajesh31-dev.github.io/graph-colour-register/">
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./art/register.svg"></head>
+<body><a class="skip" href="#bench">Skip to graph bench</a>
+<header><span>GRAPH COLOUR / REGISTER</span><span>FINITE STUDIES · PLATE 05</span></header>
+<main><section class="intro"><div><p class="label">FIVE VERTICES / TEN POSSIBLE EDGES</p>
+<h1>Colour the nodes.<br>Separate the neighbours.</h1>
+<p>Explore a tiny undirected graph of five fictional vertices. Toggle its edges, try a coloring and compare it with the exact minimum number of colors. Deterministic mathematical education, not a real schedule or network tool.</p></div>
+<img src="./art/register.svg" alt="Original geometric colored vertex plate" width="180" height="120"></section>
+<div class="bench" id="bench"><section class="plate"><p class="label">APPLIED / EXACT AND TRIAL MAPS</p>
+<div class="plots"><figure><figcaption>Exact minimum</figcaption><svg id="exact" viewBox="0 0 240 240" role="img" aria-label="Applied minimum coloring"></svg></figure>
+<figure><figcaption>Trial coloring</figcaption><svg id="trial" viewBox="0 0 240 240" role="img" aria-label="Applied trial coloring with conflicts"></svg></figure>
+<figure><figcaption>Draft exact minimum</figcaption><svg id="draft" viewBox="0 0 240 240" role="img" aria-label="Draft minimum coloring"></svg></figure></div>
+<p id="applied-receipt" class="receipt"></p><p id="conflict-receipt"></p><p id="draft-receipt" class="receipt draft"></p>
+<p class="label">APPLIED / COLOR ASSIGNMENTS</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="Scrollable color table">
+<table><caption>Exact and trial colors for each vertex, numbered 1–5</caption>
+<thead><tr><th scope="col">Vertex</th><th scope="col">Exact color</th><th scope="col">Trial color</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p>Color numbers appear inside each node and in the table. A dashed red edge indicates a trial conflict (both endpoints share a color). Graph lines can cross without creating a vertex.</p></section>
+<aside><p class="label">GRAPH CONTROL / DRAFT</p>
+<fieldset><legend>Edges (on/off)</legend><div class="edges" id="edges"></div></fieldset>
+<fieldset><legend>Trial color per vertex</legend><div class="colors" id="colors"></div></fieldset>
+<div class="actions"><button id="apply">Apply</button><button id="undo">Undo</button><button id="reset">Reset</button></div>
+<p id="status" role="status"></p><p>History: <span id="history">0</span></p>
+<h2>Study graphs</h2><div class="presets" id="presets"></div>
+<p>The solver tries color counts from 1 to 5, and assignments in vertex order A–E with ascending color labels. The first valid solution is the canonical minimum. No random decisions.</p>
+</aside></div>
+<section class="notes"><h2>Read the coloring</h2><p>Reference: <a href="https://math.mit.edu/~fgotti/docs/Courses/C.%20Combinatorial%20Analysis/31.%20Chromatic%20Numbers%20and%20Polynomials/Chromatic%20Numbers%20and%20Polynomials.pdf">MIT combinatorial analysis, chromatic numbers</a>. A proper vertex coloring assigns different labels to adjacent vertices; the chromatic number is the least number of labels needed. This register always has five vertices, including isolated ones.</p></section>
+</main><footer>Independent graph theory · fictional vertices · no stored data or network analysis</footer><script type="module" src="./app.mjs"></script></body></html>
